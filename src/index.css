@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ================================================================
+   Asesor Demo — Asesor Inmobiliario Saltillo
+   FINGERPRINT: Magazine split hero · 3-col servicios · foto inmersiva
+   70% Negro Profundo · 20% Dorado · 10% Crema Cálido
+   ================================================================
+
+   FINGERPRINT AUDIT:
+   BASE (eduardo-asesor-cbf):
+   - Patrón: full-black · texto hero bottom-left · strips horizontales negro
+   - Hero: texto alineado bottom-left sobre imagen full-screen, SIN foto asesora
+   - Ritmo: negro → negro → negro → negro → crema → negro
+   - Secciones: Hero texto, Buscador negro, Bento tipos, DestinationSection, Timeline, Testimonios crema
+
+   NUEVO SITIO (agencia-pw0011) — DISTINTO:
+   - Patrón: magazine split hero (foto-izq / texto-der) · buscador crema · 3-col servicios
+   - Hero: DISTINTO — split 58/42 con foto propiedad + tarjeta asesora flotante, texto editorial derecha
+   - Ritmo: negro-foto → crema → negro → negro → negro-foto-bg → crema → negro → crema
+   - Secciones eliminadas: DestinationSection, Timeline Proceso, Bento tipos
+   - Secciones nuevas: AgentStrip (foto inmersiva), ValoresSection (4-col crema)
+   ================================================================ */
+
+@layer base {
+  :root {
+    /* ── 70% Base (Negro Profundo) ── */
+    --background: 0 0% 4%;              /* #0A0A0A */
+    --foreground: 36 25% 93%;           /* #F0EAD8 Blanco cálido */
+
+    --card: 0 0% 7%;                    /* #121212 */
+    --card-foreground: 36 25% 93%;
+
+    --popover: 0 0% 9%;
+    --popover-foreground: 36 25% 93%;
+
+    /* ── 20% Acento (Dorado Asesor Demo) ── */
+    --primary: 42 56% 54%;              /* #C9A84C Dorado real */
+    --primary-foreground: 0 0% 4%;
+
+    --secondary: 0 0% 11%;
+    --secondary-foreground: 36 25% 93%;
+
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 55%;
+
+    --accent: 42 56% 54%;
+    --accent-foreground: 0 0% 4%;
+
+    --destructive: 0 65% 52%;
+    --destructive-foreground: 36 25% 93%;
+
+    --border: 0 0% 16%;
+    --input: 0 0% 13%;
+    --ring: 42 56% 54%;
+
+    --radius: 0.5rem;
+
+    /* ── Gold system ── */
+    --gold: 42 56% 54%;                 /* #C9A84C */
+    --gold-light: 42 70% 68%;           /* #DEAD6B */
+    --gold-dark: 40 58% 38%;            /* #996F28 */
+    --gold-muted: 38 30% 35%;
+    --gold-pale: 40 45% 12%;            /* fondo tinted oscuro */
+
+    /* ── Off-white system ── */
+    --cream: 36 25% 93%;               /* #F0EAD8 */
+    --cream-dark: 34 22% 82%;
+    --cream-bg: 36 20% 96%;            /* para sección light */
+  }
+
+  .dark {
+    --background: 0 0% 4%;
+    --foreground: 36 25% 93%;
+    --card: 0 0% 7%;
+    --card-foreground: 36 25% 93%;
+    --popover: 0 0% 9%;
+    --popover-foreground: 36 25% 93%;
+    --primary: 42 56% 54%;
+    --primary-foreground: 0 0% 4%;
+    --secondary: 0 0% 11%;
+    --secondary-foreground: 36 25% 93%;
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 55%;
+    --accent: 42 56% 54%;
+    --accent-foreground: 0 0% 4%;
+    --destructive: 0 65% 52%;
+    --destructive-foreground: 36 25% 93%;
+    --border: 0 0% 16%;
+    --input: 0 0% 13%;
+    --ring: 42 56% 54%;
+    --sidebar-background: 0 0% 4%;
+    --sidebar-foreground: 36 25% 93%;
+    --sidebar-primary: 42 56% 54%;
+    --sidebar-primary-foreground: 0 0% 4%;
+    --sidebar-accent: 0 0% 11%;
+    --sidebar-accent-foreground: 36 25% 93%;
+    --sidebar-border: 0 0% 16%;
+    --sidebar-ring: 42 56% 54%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Montserrat', system-ui, sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    background-color: #0A0A0A;
+    color: #F0EAD8;
+  }
+
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: #0A0A0A; }
+  ::-webkit-scrollbar-thumb { background: hsl(42 56% 54% / 0.4); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: hsl(42 56% 54% / 0.7); }
+
+  ::selection { background: hsl(42 56% 54% / 0.3); color: #F0EAD8; }
+}
+
+@layer utilities {
+  /* ── Gold gradients ── */
+  .gold-gradient {
+    background: linear-gradient(135deg, hsl(var(--gold-dark)) 0%, hsl(var(--gold)) 50%, hsl(var(--gold-light)) 100%);
+  }
+  .gold-gradient-text {
+    background: linear-gradient(135deg, hsl(var(--gold)) 0%, hsl(var(--gold-light)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .gold-gradient-subtle {
+    background: linear-gradient(135deg, hsl(var(--gold-dark) / 0.15) 0%, hsl(var(--gold) / 0.08) 100%);
+  }
+
+  /* ── Glass variants ── */
+  .glass-black {
+    background: rgba(10, 10, 10, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(201, 168, 76, 0.15);
+  }
+  .glass-gold {
+    background: rgba(201, 168, 76, 0.08);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(201, 168, 76, 0.25);
+  }
+  .glass-dark {
+    background: rgba(18, 18, 18, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  /* ── Shadows ── */
+  .shadow-gold {
+    box-shadow: 0 4px 24px -4px hsl(42 56% 54% / 0.35);
+  }
+  .shadow-gold-lg {
+    box-shadow: 0 10px 48px -8px hsl(42 56% 54% / 0.45);
+  }
+  .shadow-black-lg {
+    box-shadow: 0 20px 60px -12px rgba(0, 0, 0, 0.8);
+  }
+
+  /* ── Gold border ── */
+  .gold-border {
+    border: 1px solid hsl(var(--gold) / 0.30);
+  }
+  .gold-border-bright {
+    border: 1px solid hsl(var(--gold) / 0.55);
+  }
+
+  /* ── Navbar pill ── */
+  .navbar-pill {
+    background: rgba(10, 10, 10, 0.92);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(201, 168, 76, 0.20);
+    box-shadow: 0 8px 32px -8px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(201, 168, 76, 0.08);
+  }
+
+  /* ── Animations ── */
+  .animate-fade-in { animation: fadeIn 0.6s ease-out forwards; }
+  .animate-slide-up { animation: slideUp 0.65s ease-out forwards; }
+  .animate-slide-left { animation: slideLeft 0.6s ease-out forwards; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideLeft {
+    from { opacity: 0; transform: translateX(24px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes shimmerGold {
+    0%   { background-position: 200% center; }
+    100% { background-position: -200% center; }
+  }
+
+  /* ── Hover lift card ── */
+  .hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.7), 0 0 0 1px hsl(42 56% 54% / 0.25);
+    border-color: hsl(42 56% 54% / 0.35);
+  }
+
+  /* ── Gold rule line ── */
+  .gold-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(var(--gold) / 0.5), transparent);
+  }
+
+  /* ── Number counter display ── */
+  .number-display {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+}
